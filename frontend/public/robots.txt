@@ -1,0 +1,5 @@
+
+# Bella Cavalli - Beleza e Bem-Estar
+
+User-agent: *
+Allow: /
