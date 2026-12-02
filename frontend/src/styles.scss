@@ -1,13 +1,36 @@
-
-/* Bella Cavalli — Identidade visual */
+/* =========================================
+   BELLA CAVALLI — IDENTIDADE VISUAL GLOBAL
+========================================= */
 
 :root {
-  --color-champagne: #f5dfce;
+  /* Paleta de cores */
+  --color-champagne: #f5e5d5;
   --color-nude: #d7ae91;
   --color-gold: #c99550;
+  --color-gold-light: #f4d39b;
+  --color-gold-dark: #a47737;
   --color-wine: #710d25;
+  --color-wine-dark: #490917;
   --color-ivory: #fff9f4;
   --color-text: #42272b;
+  --color-text-light: #756365;
+  --color-white: #ffffff;
+
+  /* Tipografia */
+  --font-heading: Georgia, 'Times New Roman', serif;
+  --font-body: Arial, Helvetica, sans-serif;
+
+  /* Sombras */
+  --shadow-soft: 0 4px 20px rgba(73, 9, 23, 0.08);
+  --shadow-medium: 0 8px 30px rgba(73, 9, 23, 0.12);
+
+  /* Bordas */
+  --radius-small: 8px;
+  --radius-medium: 16px;
+  --radius-large: 28px;
+
+  /* Transições */
+  --transition: 0.25s ease;
 }
 
 * {
@@ -16,16 +39,69 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 90px;
 }
 
 body {
   margin: 0;
   background: var(--color-ivory);
   color: var(--color-text);
-  font-family: Arial, sans-serif;
+  font-family: var(--font-body);
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  line-height: 1.2;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
 }
 
 button,
 a {
   -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold-dark);
+  outline-offset: 4px;
+}
+
+::selection {
+  background: var(--color-wine);
+  color: var(--color-white);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

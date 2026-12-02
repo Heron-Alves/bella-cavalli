@@ -1,139 +1,390 @@
 <section class="agendamento" id="agendamento">
+
     <div class="agendamento__container">
 
+        <!-- CABEÇALHO -->
+
         <div class="agendamento__header">
+
             <span class="agendamento__eyebrow">
                 Seu momento de cuidado
             </span>
 
             <h2>Agende seu horário</h2>
 
+            <div class="linha-dourada"></div>
+
             <p>
-                Escolha o procedimento, a data e o horário
-                desejados para seu atendimento.
+                Reserve um momento especial para você.
+                Escolha seu procedimento e prepare seu atendimento.
             </p>
+
         </div>
 
         <div class="agendamento__card">
 
-            <div class="campo">
-                <label for="procedimento">Procedimento</label>
+            <!-- INDICADOR DE PROGRESSO -->
 
-                <select id="procedimento" name="procedimento" [(ngModel)]="procedimentoSelecionado"
-                    (ngModelChange)="alterarProcedimento()">
-                    <option value="">Selecione um procedimento</option>
+            <div class="etapas" aria-label="Progresso do agendamento">
 
-                    @for (procedimento of procedimentos; track procedimento.id) {
-                    <option [value]="procedimento.nome">
-                        {{ procedimento.nome }}
-                    </option>
-                    }
-                </select>
-            </div>
+                @for (etapa of etapas; track $index) {
 
-            <div class="campo">
-                <label for="data">Data desejada</label>
+                <div class="etapa" [class.etapa--ativa]="etapaAtual() === $index + 1"
+                    [class.etapa--concluida]="etapaAtual() > $index + 1"
+                    [attr.aria-current]="etapaAtual() === $index + 1 ? 'step' : null">
 
-                <input id="data" name="data" type="date" [min]="dataMinima" [(ngModel)]="dataSelecionada"
-                    (ngModelChange)="alterarData()" />
-            </div>
+                    <span class="etapa__numero">
+                        {{ etapaAtual() > $index + 1 ? '✓' : $index + 1 }}
+                    </span>
 
-            <div class="campo">
-                <label>Horário desejado</label>
+                    <span class="etapa__texto">
+                        {{ etapa }}
+                    </span>
 
-                <div class="horarios">
-                    @for (horario of horarios; track horario) {
-
-                    <button type="button" class="horario" [class.horario--ativo]="horarioSelecionado() === horario"
-                        [attr.aria-pressed]="horarioSelecionado() === horario" [disabled]="!horarioDisponivel(horario)"
-                        (click)="selecionarHorario(horario)">
-                        {{ horario }}
-                    </button>
-
-                    }
                 </div>
 
-                <small>
-                    Horários demonstrativos. A disponibilidade
-                    será confirmada posteriormente.
-                </small>
-            </div>
-
-            <div class="dados-cliente">
-                <h3>Seus dados</h3>
-
-                <p>
-                    Preencha suas informações para preparar
-                    sua solicitação de agendamento.
-                </p>
-
-                <div class="campo">
-                    <label for="nomeCliente">Nome completo *</label>
-
-                    <input id="nomeCliente" name="nomeCliente" type="text" autocomplete="name"
-                        placeholder="Digite seu nome completo" [(ngModel)]="nomeCliente" minlength="3" required />
-                </div>
-
-                <div class="campo">
-                    <label for="telefoneCliente">WhatsApp *</label>
-
-                    <input id="telefoneCliente" name="telefoneCliente" type="tel" inputmode="numeric" autocomplete="tel"
-                        placeholder="(41) 99999-9999" [ngModel]="telefoneCliente"
-                        (ngModelChange)="formatarTelefone($event)" maxlength="15" required />
-
-                    <small>
-                        Informe seu número com DDD.
-                    </small>
-                </div>
-
-                <div class="campo">
-                    <label for="observacoes">Observações (opcional)</label>
-
-                    <textarea id="observacoes" name="observacoes" rows="4" maxlength="500"
-                        placeholder="Alguma informação que deseja compartilhar?" [(ngModel)]="observacoes"></textarea>
-                </div>
-            </div>
-            @if (formularioValido) {
-
-            <div class="resumo">
-                <h3>Resumo da solicitação</h3>
-                <p>
-                    <strong>Cliente:</strong>
-                    {{ nomeCliente }}
-                </p>
-                <p>
-                    <strong>WhatsApp:</strong>
-                    {{ telefoneCliente }}
-                </p>
-
-                @if (observacoes.trim()) {
-                <p>
-                    <strong>Observações:</strong>
-                    {{ observacoes }}
-                </p>
                 }
 
-                <p>
-                    <strong>Procedimento:</strong>
-                    {{ procedimentoSelecionado }}
-                </p>
-
-                <p>
-                    <strong>Data:</strong>
-                    {{ formatarData(dataSelecionada) }}
-                </p>
-
-                <p>
-                    <strong>Horário:</strong>
-                    {{ horarioSelecionado() }}
-                </p>
             </div>
-            }
 
-            <button type="button" class="botao-agendar" [disabled]="!formularioValido">
-                Agendamento em desenvolvimento
-            </button>
+            <!-- CONTEÚDO DAS ETAPAS -->
+
+            <div class="etapa-conteudo">
+
+                @switch (etapaAtual()) {
+
+                <!-- ETAPA 1 — PROCEDIMENTO -->
+
+                @case (1) {
+
+                <div class="formulario-etapa">
+
+                    <div class="etapa-titulo">
+                        <span>01</span>
+                        <h3>Escolha seu procedimento</h3>
+                    </div>
+
+                    <p class="etapa-descricao">
+                        Qual cuidado você deseja receber?
+                    </p>
+
+                    <div class="lista-procedimentos">
+
+                        @for (procedimento of procedimentos;
+                        track procedimento.id) {
+
+                        <button type="button" class="procedimento-opcao"
+                            [class.procedimento-opcao--ativa]="procedimentoSelecionado === procedimento.nome"
+                            (click)="selecionarProcedimento(procedimento.nome)">
+
+                            <span>
+                                {{ procedimento.nome }}
+                            </span>
+
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+
+                                <path d="m9 18 6-6-6-6" />
+
+                            </svg>
+
+                        </button>
+
+                        }
+
+                    </div>
+
+                    <p class="aviso-agendamento">
+                        Escolha um procedimento para continuar.
+                    </p>
+
+                </div>
+
+                }
+
+                <!-- ETAPA 2 — DATA E HORÁRIO -->
+
+                @case (2) {
+
+                <div class="formulario-etapa">
+
+                    <div class="etapa-titulo">
+                        <span>02</span>
+                        <h3>Escolha a data e o horário</h3>
+                    </div>
+
+                    <div class="selecao-atual">
+
+                        <span>Procedimento selecionado</span>
+
+                        <strong>
+                            {{ procedimentoSelecionado }}
+                        </strong>
+
+                    </div>
+
+                    <div class="campo">
+
+                        <label for="data">
+                            Data desejada *
+                        </label>
+
+                        <input id="data" name="data" type="date" [min]="dataMinima" [ngModel]="dataSelecionada"
+                            (ngModelChange)="alterarData($event)" required />
+
+                    </div>
+
+                    <div class="campo">
+
+                        <span class="campo__label" id="horarios-label">
+                            Horário desejado *
+                        </span>
+
+                        <div class="horarios" role="group" aria-labelledby="horarios-label">
+
+                            @for (horario of horarios; track horario) {
+
+                            <button type="button" class="horario"
+                                [class.horario--ativo]="horarioSelecionado() === horario"
+                                [attr.aria-pressed]="horarioSelecionado() === horario"
+                                [disabled]="!horarioDisponivel(horario)" (click)="selecionarHorario(horario)">
+
+                                {{ horario }}
+
+                            </button>
+
+                            }
+
+                        </div>
+
+                        @if (!dataSelecionada) {
+
+                        <small>
+                            Selecione uma data para liberar
+                            os horários.
+                        </small>
+
+                        } @else {
+
+                        <small>
+                            Horários demonstrativos.
+                            A disponibilidade será confirmada
+                            posteriormente.
+                        </small>
+
+                        }
+
+                    </div>
+
+                </div>
+
+                }
+
+                <!-- ETAPA 3 — DADOS DA CLIENTE -->
+
+                @case (3) {
+
+                <div class="formulario-etapa">
+
+                    <div class="etapa-titulo">
+                        <span>03</span>
+                        <h3>Seus dados</h3>
+                    </div>
+
+                    <p class="etapa-descricao">
+                        Preencha suas informações para preparar
+                        sua solicitação de agendamento.
+                    </p>
+
+                    <div class="selecao-atual">
+
+                        <strong>
+                            {{ procedimentoSelecionado }}
+                        </strong>
+
+                        <span>
+                            {{ formatarData(dataSelecionada) }}
+                            às {{ horarioSelecionado() }}
+                        </span>
+
+                    </div>
+
+                    <div class="campo">
+
+                        <label for="nomeCliente">
+                            Nome completo *
+                        </label>
+
+                        <input id="nomeCliente" name="nomeCliente" type="text" autocomplete="name"
+                            placeholder="Digite seu nome completo" [(ngModel)]="nomeCliente" minlength="3" required />
+
+                    </div>
+
+                    <div class="campo">
+
+                        <label for="telefoneCliente">
+                            WhatsApp *
+                        </label>
+
+                        <input id="telefoneCliente" name="telefoneCliente" type="tel" inputmode="numeric"
+                            autocomplete="tel" placeholder="(41) 99999-9999" [ngModel]="telefoneCliente"
+                            (ngModelChange)="formatarTelefone($event)" maxlength="15" required />
+
+                        <small>
+                            Informe seu número com DDD.
+                        </small>
+
+                    </div>
+
+                    <div class="campo">
+
+                        <label for="observacoes">
+                            Observações (opcional)
+                        </label>
+
+                        <textarea id="observacoes" name="observacoes" rows="4" maxlength="500"
+                            placeholder="Alguma preferência para seu atendimento?" [(ngModel)]="observacoes">
+                                </textarea>
+
+                        <small class="contador">
+                            {{ observacoes.length }}/500
+                        </small>
+
+                    </div>
+
+                    <button type="button" class="botao-agendar" [disabled]="!formularioValido" (click)="avancarEtapa()">
+
+                        Continuar para o resumo →
+
+                    </button>
+
+                    @if (!dataHorarioValidos) {
+
+                    <p class="aviso-agendamento">
+                        Volte à etapa anterior e selecione
+                        uma data e um horário válidos.
+                    </p>
+
+                    }
+
+                </div>
+
+                }
+
+                <!-- ETAPA 4 — RESUMO -->
+
+                @case (4) {
+
+                <div class="formulario-etapa">
+
+                    <div class="etapa-titulo">
+                        <span>04</span>
+                        <h3>Resumo da solicitação</h3>
+                    </div>
+
+                    <p class="etapa-descricao">
+                        Confira as informações do seu atendimento.
+                    </p>
+
+                    <div class="resumo">
+
+                        <div class="resumo__item">
+                            <span>Procedimento</span>
+                            <strong>
+                                {{ procedimentoSelecionado }}
+                            </strong>
+                        </div>
+
+                        <div class="resumo__item">
+                            <span>Data</span>
+                            <strong>
+                                {{ formatarData(dataSelecionada) }}
+                            </strong>
+                        </div>
+
+                        <div class="resumo__item">
+                            <span>Horário</span>
+                            <strong>
+                                {{ horarioSelecionado() }}
+                            </strong>
+                        </div>
+
+                        <div class="resumo__item">
+                            <span>Cliente</span>
+                            <strong>
+                                {{ nomeCliente }}
+                            </strong>
+                        </div>
+
+                        <div class="resumo__item">
+                            <span>WhatsApp</span>
+                            <strong>
+                                {{ telefoneCliente }}
+                            </strong>
+                        </div>
+
+                        @if (observacoes.trim()) {
+
+                        <div class="resumo__item">
+                            <span>Observações</span>
+                            <strong>
+                                {{ observacoes }}
+                            </strong>
+                        </div>
+
+                        }
+
+                    </div>
+
+                    <button type="button" class="botao-agendar botao-final" disabled>
+
+                        Agendamento em desenvolvimento
+
+                    </button>
+
+                    <p class="aviso-agendamento">
+                        O envio de solicitações será disponibilizado
+                        após a integração com o sistema de agendamento.
+                    </p>
+
+                </div>
+
+                }
+
+                }
+
+            </div>
+
+            <!-- NAVEGAÇÃO ENTRE ETAPAS -->
+
+            <div class="navegacao-etapas">
+
+                @if (etapaAtual() > 1) {
+
+                <button type="button" class="botao-voltar" (click)="voltarEtapa()">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+
+                        <path d="m12 19-7-7 7-7" />
+                        <path d="M5 12h14" />
+
+                    </svg>
+
+                    Voltar
+
+                </button>
+
+                }
+
+                <span class="contador-etapas" aria-live="polite">
+
+                    Etapa {{ etapaAtual() }} de {{ etapas.length }}
+
+                </span>
+
+            </div>
 
         </div>
+
     </div>
+
 </section>

@@ -1,43 +1,28 @@
-
 <header class="header">
   <div class="header-container">
 
     <a href="#inicio" class="brand" (click)="closeMenu()">
-      <img
-        src="/images/bella-cavalli-logo.jpeg"
-        alt="Bella Cavalli — Beleza e Bem-Estar"
-      />
+      <img src="/images/logo_horizontal.png" alt="Bella Cavalli — Beleza e Bem-Estar" />
     </a>
 
-    <button
-      class="menu-toggle"
-      type="button"
-      (click)="toggleMenu()"
-      [attr.aria-expanded]="menuOpen()"
-      aria-controls="main-navigation"
-      aria-label="Abrir ou fechar menu"
-    >
+    <button class="menu-toggle" type="button" (click)="toggleMenu()" [attr.aria-expanded]="menuOpen()"
+      aria-controls="main-navigation" aria-label="Abrir ou fechar menu">
       {{ menuOpen() ? '✕' : '☰' }}
     </button>
 
-    <nav
-      id="main-navigation"
-      class="navigation"
-      [class.open]="menuOpen()"
-      aria-label="Menu principal"
-    >
+    <nav id="main-navigation" class="navigation" [class.open]="menuOpen()" aria-label="Menu principal">
       <a href="#inicio" (click)="closeMenu()">Início</a>
+
+      <a href="#procedimentos" (click)="closeMenu()">
+        Procedimentos
+      </a>
+
       <a href="#sobre" (click)="closeMenu()">Sobre</a>
-      <a href="#procedimentos" (click)="closeMenu()">Procedimentos</a>
-      <a href="#agendamento" (click)="closeMenu()">Agendamento</a>
+
       <a href="#contato" (click)="closeMenu()">Contato</a>
 
-      <a
-        href="#agendamento"
-        class="booking-button"
-        (click)="closeMenu()"
-      >
-        Agende seu horário
+      <a href="#agendamento" class="booking-button" (click)="closeMenu()">
+        Agende Online
       </a>
     </nav>
 
@@ -45,54 +30,114 @@
 </header>
 
 <main>
-  
+
+  <!-- Banner principal -->
   <section id="inicio" class="welcome">
-    <div class="welcome-content">
-      <span class="welcome-label">
-        BELLA CAVALLI • BELEZA & BEM-ESTAR
-      </span>
-
-      <h1>
-        Cuidado que valoriza
-        <span>sua beleza natural.</span>
-      </h1>
-
-      <p>
-        Reserve um momento para você.
-        Conheça nossos procedimentos de estética
-        e bem-estar em um ambiente acolhedor.
-      </p>
-
-      <div class="welcome-actions">
-        <a href="#agendamento" class="welcome-button">
-          Agende seu horário
-        </a>
-
-        <a href="#procedimentos" class="secondary-button">
-          Conheça nossos procedimentos
-        </a>
-      </div>
-    </div>
 
     <div class="welcome-image">
-      <img
-        src="/images/banner-massagem.jpg"
-        alt="Ambiente de relaxamento e bem-estar"
-      />
+      <img src="/images/banner-massagem.jpg" alt="Momento de relaxamento e cuidado pessoal" fetchpriority="high" />
     </div>
+
+    <div class="welcome-container">
+
+      <div class="welcome-content">
+
+        <img class="welcome-symbol" src="/images/favicon_redondo.png" alt="" />
+
+        <h1>Bella Cavalli</h1>
+
+        <div class="welcome-subtitle">
+          Beleza & Bem-Estar
+        </div>
+
+        <div class="gold-line"></div>
+
+        <p>
+          Cuidados personalizados para realçar sua beleza,
+          renovar suas energias e promover o seu bem-estar.
+        </p>
+
+        <div class="welcome-actions">
+
+          <a href="#procedimentos" class="welcome-button">
+            Conheça os procedimentos
+            <span aria-hidden="true">›</span>
+          </a>
+
+          <a href="#agendamento" class="secondary-button">
+            Agende Online
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Diferenciais -->
+    <div class="benefits">
+
+      <div class="benefit">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 21C5 18 2 12 3 5c5 0 9 4 9 10 0-6 4-10 9-10 1 7-2 13-9 16Z" />
+          <path d="M12 21V8" />
+        </svg>
+
+        <span>Bem-estar<br />integral</span>
+      </div>
+
+      <div class="benefit">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2c0 6-4 10-10 10 6 0 10 4 10 10 0-6 4-10 10-10-6 0-10-4-10-10Z" />
+        </svg>
+
+        <span>Procedimentos<br />personalizados</span>
+      </div>
+
+      <div class="benefit">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z" />
+        </svg>
+
+        <span>Ambiente<br />acolhedor</span>
+      </div>
+
+      <div class="benefit">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z" />
+          <path d="m8 12 3 3 5-6" />
+        </svg>
+
+        <span>Cuidado e<br />atenção</span>
+      </div>
+
+    </div>
+
+    <!-- Curva decorativa -->
+    <svg class="hero-wave" viewBox="0 0 1440 65" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 25 C480 115 960 -35 1440 25 L1440 65 L0 65 Z" fill="var(--color-ivory)" />
+      <path d="M0 25 C480 115 960 -35 1440 25" fill="none" stroke="var(--color-gold)" stroke-width="4" />
+    </svg>
+
   </section>
 
+  <!-- Procedimentos -->
+  <app-procedimentos />
+
+  <!-- Sobre -->
   <section id="sobre" class="placeholder-section">
     <h2>Sobre a Bella Cavalli</h2>
     <p>Em breve, conheça nosso espaço.</p>
   </section>
 
-  <app-procedimentos />
-  
+  <!-- Agendamento -->
   <app-agendamento />
 
+  <!-- Contato -->
   <section id="contato" class="placeholder-section">
     <h2>Entre em contato</h2>
     <p>Em breve, nossos canais de atendimento.</p>
   </section>
+
 </main>
